@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+for s in ${@}
+do
+
+	echo ${s} > ${s}.md
+	echo '====' >> ${s}.md
+	echo '[In Source](../search?q='${s}')' >> ${s}.md
+done
