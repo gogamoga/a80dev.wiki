@@ -19,3 +19,34 @@ config ARCH_SUN9I
         Allwinner A15 smp socs
     endchoice
 ```
+
+```
+#
+    # Select the wafer with sun9i
+    #
+    if ARCH_SUN9I
+    choice
+      prompt "Select the wafer with arch sun9i"
+      default ARCH_SUN9IW1
+      help
+       Select the wafer with arch sun9i
+
+    config ARCH_SUN9IW1
+      bool "Allwinner xxx SOCs(sun9w1)"
+      help
+        Allwinner xxx SOCs
+    endchoice
+    config SUN9I_CCI
+      bool "Cache Coherent Interconnect support"
+      depends on ARCH_SUN9I
+      default n
+      help
+        Enable Cache Coherent Interconnect support
+    config DRAMFREQ_RESERVE_MEM
+      bool "Reserve dramfreq memory at first & middle 4K"
+      depends on ARCH_SUN9I && DEVFREQ_DRAM_FREQ
+      default n
+      help
+        Enable dramfreq reserve mem support
+    endif
+```
