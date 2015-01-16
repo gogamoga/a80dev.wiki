@@ -1,3 +1,5 @@
+mach-sunxi/Kconfig
+------------------
 ```
 config ARCH_SUN9I
       bool "Allwinner A15 smp socs(sun9i)"
