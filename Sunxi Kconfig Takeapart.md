@@ -52,3 +52,22 @@ config DRAMFREQ_RESERVE_MEM
 endif
 
 ```
+
+```
+#
+# Select the chip with wafer sun9iw1
+#
+if ARCH_SUN9IW1
+choice
+	prompt "Select the chip with wafer sun9iw1"
+	default ARCH_SUN9IW1P1
+	help
+	 Select the chip with wafer sun9iw1
+
+config ARCH_SUN9IW1P1
+	bool "Allwinner xxx chip(sun9w1p1)"
+	help
+	  Allwinner xxx chip
+endchoice
+endif
+```
